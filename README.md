@@ -5,7 +5,6 @@
 [![Python Version](https://img.shields.io/badge/Python-3.11+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU_Only-EE4C2C.svg?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
 [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Models-orange.svg?style=for-the-badge)](https://huggingface.co)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 **An offline, CPU-optimized training and inference pipeline for Unified Vision+Audio-to-Text Fusion and Discrete Text-to-Speech (TTS).**
 
@@ -64,7 +63,7 @@ pip install transformers librosa soundfile accelerate peft pyttsx3
 ### 2. Run Dataset Bootstrapping
 Generate the synthetic audio database locally using the operating system's native TTS engine, and cache the multi-modal features:
 ```bash
-python bootstrap_dataset.py
+python data_prep/bootstrap_dataset.py
 ```
 *   **Step 2a (TTS Generation)**: Generates 1,000 WAV files matching sentences from the corpus in `bootstrapped_ljspeech/`.
 *   **Step 2b (Feature Caching)**: Processes the WAV files to extract Whisper encoder states and EnCodec discrete audio tokens, storing them under `cache_bootstrapped/`.
@@ -88,7 +87,7 @@ python train_v2v.py
 ### 3. End-to-End ASR Loopback Verification
 Validates that generated voice files match the semantic content of the target text:
 ```bash
-python scratch/test_asr.py
+python experiments/test_asr.py
 ```
 
 ---
